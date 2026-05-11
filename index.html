@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Home Page Clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fafafa;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      border-right: 1px solid #ddd;
+      padding: 20px;
+      position: fixed;
+      background: white;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      font-family: cursive;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      padding: 15px 0;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: 0.3s;
+    }
+
+    .menu li:hover {
+      color: #0095f6;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 250px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+      gap: 40px;
+    }
+
+    .feed {
+      width: 500px;
+    }
+
+    /* Stories */
+    .stories {
+      display: flex;
+      gap: 15px;
+      background: white;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    .story {
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .story img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid #ff007f;
+      padding: 2px;
+      object-fit: cover;
+    }
+
+    /* Post */
+    .post {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .post-user img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .post img.post-img {
+      width: 100%;
+      display: block;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 15px;
+      font-size: 22px;
+    }
+
+    .left-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .likes, .caption {
+      padding: 0 15px 15px;
+      font-size: 15px;
+    }
+
+    .caption span {
+      font-weight: bold;
+    }
+
+    /* Right Sidebar */
+    .rightbar {
+      width: 300px;
+      margin-top: 20px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .profile img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+    }
+
+    .suggestions h3 {
+      color: gray;
+      margin-bottom: 15px;
+    }
+
+    .suggestion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .suggestion-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .suggestion img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .follow-btn {
+      color: #0095f6;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .rightbar {
+        display: none;
+      }
+
+      .feed {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .sidebar {
+        width: 80px;
+      }
+
+      .sidebar .logo {
+        display: none;
+      }
+
+      .menu li span {
+        display: none;
+      }
+
+      .main {
+        margin-left: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">Instagram</div>
+    <ul class="menu">
+      <li><i class="fa-solid fa-house"></i> <span>Home</span></li>
+      <li><i class="fa-solid fa-magnifying-glass"></i> <span>Search</span></li>
+      <li><i class="fa-regular fa-compass"></i> <span>Explore</span></li>
+      <li><i class="fa-regular fa-heart"></i> <span>Notifications</span></li>
+      <li><i class="fa-regular fa-square-plus"></i> <span>Create</span></li>
+      <li><i class="fa-regular fa-user"></i> <span>Profile</span></li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Feed -->
+    <div class="feed">
+
+      <!-- Stories -->
+      <div class="stories">
+        <div class="story">
+          <img src="https://i.pravatar.cc/100?img=1" alt="">
+          <p>Ali</p>
+        </div>
+
+        <div class="story">
+          <img src="https://i.pravatar.cc/100?img=2" alt="">
+          <p>Ahmed</p>
+        </div>
+
+        <div class="story">
+          <img src="https://i.pravatar.cc/100?img=3" alt="">
+          <p>Sara</p>
+        </div>
+
+        <div class="story">
+          <img src="https://i.pravatar.cc/100?img=4" alt="">
+          <p>Ayesha</p>
+        </div>
+      </div>
+
+      <!-- Post -->
+      <div class="post">
+        <div class="post-header">
+          <div class="post-user">
+            <img src="https://i.pravatar.cc/100?img=5" alt="">
+            <h4>john_doe</h4>
+          </div>
+          <i class="fa-solid fa-ellipsis"></i>
+        </div>
+
+        <img class="post-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop" alt="">
+
+        <div class="post-actions">
+          <div class="left-icons">
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-regular fa-comment"></i>
+            <i class="fa-regular fa-paper-plane"></i>
+          </div>
+          <i class="fa-regular fa-bookmark"></i>
+        </div>
+
+        <div class="likes">
+          <b>2,450 likes</b>
+        </div>
+
+        <div class="caption">
+          <span>john_doe</span> Beautiful nature view 🌿
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="rightbar">
+      <div class="profile">
+        <img src="https://i.pravatar.cc/100?img=7" alt="">
+        <div>
+          <h4>owais_javed</h4>
+          <p>Web Developer</p>
+        </div>
+      </div>
+
+      <div class="suggestions">
+        <h3>Suggestions For You</h3>
+
+        <div class="suggestion">
+          <div class="suggestion-user">
+            <img src="https://i.pravatar.cc/100?img=8" alt="">
+            <p>hamza_dev</p>
+          </div>
+          <span class="follow-btn">Follow</span>
+        </div>
+
+        <div class="suggestion">
+          <div class="suggestion-user">
+            <img src="https://i.pravatar.cc/100?img=9" alt="">
+            <p>fatima_ui</p>
+          </div>
+          <span class="follow-btn">Follow</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
